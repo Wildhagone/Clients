@@ -6,11 +6,14 @@ and a PC can be in several.
 
 ## How it works
 
-- Ansible runs on `viktor` (or any Linux machine with `ansible-core` and this repo) and logs in to each
-  PC over SSH with a key. Nothing is installed on the PCs beyond Windows' own OpenSSH.
-- PCs are reached by their Windows name through the home DNS, so no fixed addresses. Away from home,
-  connect the WireGuard VPN first.
-- No secrets in this repo: passwords and keys are read from Bitwarden when the playbook runs.
+- Ansible runs on `viktor` and logs in to each PC over SSH with a key. Nothing is installed on the
+  PCs beyond Windows' own OpenSSH.
+- PCs are reached by their Windows name through the home DNS (`LAPTOP.`, with a trailing dot), so no
+  fixed addresses. The PC must be on the home network. Away from home yourself, connect the WireGuard
+  VPN and log in to `viktor` to run it.
+- Another Linux machine can run it too, on the home network or the VPN, with `ansible-core`, this repo,
+  and systemd-resolved's `ResolveUnicastSingleLabel=yes` (without it, single-word names never reach DNS).
+- No secrets in this repo: passwords will be read from Bitwarden when the playbook runs.
 
 ## Run it
 
