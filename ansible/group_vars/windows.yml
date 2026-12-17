@@ -1,0 +1,5 @@
+# Windows over OpenSSH, key login only (the keys come from the install).
+ansible_connection: ssh
+# Must match the PC's OpenSSH DefaultShell (HKLM\SOFTWARE\OpenSSH); unset means cmd.
+ansible_shell_type: cmd
+ansible_user: wildhagen

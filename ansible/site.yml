@@ -1,0 +1,8 @@
+# Baseline on every PC, then each profile on its group. Roles are added step by step
+# (~/PLAN-client-ansible.md on viktor); for now only the connection check.
+- name: Reachable
+  hosts: windows
+  gather_facts: false
+  tasks:
+    - name: Windows answers over SSH
+      ansible.windows.win_ping:
