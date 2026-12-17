@@ -9,6 +9,7 @@ set -euo pipefail
 cd "$(dirname "$0")/ansible"
 want="$(sha256sum requirements.yml | cut -d' ' -f1)"
 if [ "$(cat collections/.requirements.sha256 2>/dev/null)" != "$want" ]; then
+  rm -f collections/.requirements.sha256
   ansible-galaxy collection install --force -r requirements.yml -p collections
   echo "$want" > collections/.requirements.sha256
 fi
