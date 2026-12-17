@@ -1,3 +1,0 @@
-# By name through the home DNS; the trailing dot skips the search domain, whose missing names
-# return "no data" from Cloudflare and end the lookup before the bare name is tried.
-ansible_host: "{{ win_name | default(inventory_hostname) }}."
